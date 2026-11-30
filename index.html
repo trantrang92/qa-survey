@@ -257,14 +257,8 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 <div class="error-msg">Vui lòng chọn một đáp án</div>
 </div>
 
-<div class="question-card" data-required="true" data-type="textarea" data-minlen="5" id="q13">
-<div class="question-label"><span class="q-number">13.</span> Team QA đang làm tốt nhất điều gì?<span class="required">*</span></div>
-<textarea class="textarea-field" placeholder="Nhập câu trả lời (tối thiểu 5 ký tự)" data-field="best_thing"></textarea>
-<div class="error-msg">Vui lòng nhập câu trả lời (tối thiểu 5 ký tự)</div>
-</div>
-
-<div class="question-card" data-required="false" data-type="textarea" id="q14">
-<div class="question-label"><span class="q-number">14.</span> Anh/chị có góp ý gì để Team QA cải thiện trong thời gian tới?<span class="required" id="q14Required" style="display:none">*</span></div>
+<div class="question-card" data-required="false" data-type="textarea" id="q13">
+<div class="question-label"><span class="q-number">13.</span> Anh/chị có góp ý gì để Team QA cải thiện trong thời gian tới?<span class="required" id="q13Required" style="display:none">*</span></div>
 <textarea class="textarea-field" placeholder="Nhập câu trả lời của bạn" data-field="suggestion"></textarea>
 <div class="error-msg">Vui lòng nhập góp ý cải thiện</div>
 </div>
@@ -316,7 +310,7 @@ var STORAGE_KEY='qa_survey_responses';
 var SUBMITTED_KEY='qa_survey_submitted';
 var adminPassword='';
 var cachedResponses=[];
-var QUESTIONS={name:'1. Họ và tên',department:'2. Bộ phận',frequency:'3. Mức độ thường xuyên làm việc với QA',satisfaction:'4. Hài lòng tổng thể',satisfaction_reason:'4. Lý do (Hài lòng)',quality:'5. Chất lượng sản phẩm trước bàn giao/release',quality_reason:'5. Lý do (Chất lượng)',bug_report:'6. Bug report rõ ràng, đủ thông tin',bug_report_reason:'6. Lý do (Bug report)',handover:'7. Quy trình bàn giao Dev-QA',handover_reason:'7. Lý do (Bàn giao)',timeline:'8. Hoàn thành đúng timeline',timeline_reason:'8. Lý do (Timeline)',coverage:'9. Cover đủ scenario',coverage_reason:'9. Lý do (Coverage)',response_speed:'10. Tốc độ phản hồi',response_speed_reason:'10. Lý do (Phản hồi)',proactive:'11. Chủ động trao đổi requirement',proactive_reason:'11. Lý do (Chủ động)',ticket_management:'12. Quản lý và phản hồi tickets',ticket_management_reason:'12. Lý do (Tickets)',best_thing:'13. QA làm tốt nhất điều gì',suggestion:'14. Góp ý cải thiện',submitted_at:'Thời gian gửi'};
+var QUESTIONS={name:'1. Họ và tên',department:'2. Bộ phận',frequency:'3. Mức độ thường xuyên làm việc với QA',satisfaction:'4. Hài lòng tổng thể',satisfaction_reason:'4. Lý do (Hài lòng)',quality:'5. Chất lượng sản phẩm trước bàn giao/release',quality_reason:'5. Lý do (Chất lượng)',bug_report:'6. Bug report rõ ràng, đủ thông tin',bug_report_reason:'6. Lý do (Bug report)',handover:'7. Quy trình bàn giao Dev-QA',handover_reason:'7. Lý do (Bàn giao)',timeline:'8. Hoàn thành đúng timeline',timeline_reason:'8. Lý do (Timeline)',coverage:'9. Cover đủ scenario',coverage_reason:'9. Lý do (Coverage)',response_speed:'10. Tốc độ phản hồi',response_speed_reason:'10. Lý do (Phản hồi)',proactive:'11. Chủ động trao đổi requirement',proactive_reason:'11. Lý do (Chủ động)',ticket_management:'12. Quản lý và phản hồi tickets',ticket_management_reason:'12. Lý do (Tickets)',suggestion:'13. Góp ý cải thiện',best_thing:'(Đã bỏ) QA làm tốt nhất điều gì',submitted_at:'Thời gian gửi'};
 var NEGATIVE_VALUES=['Kém','Rất kém','Chậm','Rất chậm','Không hài lòng','Rất không hài lòng'];
 var POSITIVE_VALUES=['Rất tốt','Rất nhanh','Rất hài lòng','Rất thường xuyên'];
 var LOW_SATISFACTION=['Bình thường','Không hài lòng','Rất không hài lòng'];
@@ -376,10 +370,10 @@ updateConditionalRequired();
 
 function updateConditionalRequired(){
 var satValue=getRadioValue('satisfaction');
-var q14=document.getElementById('q14');
-var q14Star=document.getElementById('q14Required');
-if(LOW_SATISFACTION.indexOf(satValue)>=0){q14.dataset.required='true';q14Star.style.display='inline';}
-else{q14.dataset.required='false';q14Star.style.display='none';q14.classList.remove('error');}
+var q13=document.getElementById('q13');
+var q13Star=document.getElementById('q13Required');
+if(LOW_SATISFACTION.indexOf(satValue)>=0){q13.dataset.required='true';q13Star.style.display='inline';}
+else{q13.dataset.required='false';q13Star.style.display='none';q13.classList.remove('error');}
 }
 
 function updateProgress(){
@@ -428,8 +422,7 @@ data[q.field]=getRadioValue(q.field);
 var reasonBox=card.querySelector('.reason-box');
 if(reasonBox&&reasonBox.classList.contains('show')){data[q.field+'_reason']=reasonBox.querySelector('textarea').value.trim();}
 });
-data.best_thing=document.querySelector('#q13 .textarea-field').value.trim();
-data.suggestion=document.querySelector('#q14 .textarea-field').value.trim();
+data.suggestion=document.querySelector('#q13 .textarea-field').value.trim();
 data.submitted_at=new Date().toLocaleString('vi-VN');
 await saveResponse(data);
 btn.disabled=false;btn.textContent='Gửi';
@@ -482,7 +475,7 @@ document.getElementById('adminStats').innerHTML='<div class="stat-card"><div cla
 
 function renderTable(responses){
 if(!responses.length){document.getElementById('tableContainer').innerHTML='<div class="no-data">Chưa có phản hồi nào</div>';return;}
-var mainFields=['name','department','frequency','satisfaction','quality','bug_report','handover','timeline','coverage','response_speed','proactive','ticket_management','best_thing','submitted_at'];
+var mainFields=['name','department','frequency','satisfaction','quality','bug_report','handover','timeline','coverage','response_speed','proactive','ticket_management','suggestion','submitted_at'];
 var html='<table class="responses-table"><thead><tr><th>#</th>';
 mainFields.forEach(function(f){html+='<th>'+(QUESTIONS[f]||f)+'</th>';});
 html+='<th>Chi tiết</th></tr></thead><tbody>';
