@@ -521,13 +521,6 @@ else{try{await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'delete'
 closeDetail();renderAdmin();
 }
 
-async function deleteAllResponses(){
-if(!confirm('Xoá TẤT CẢ phản hồi? Hành động này không thể hoàn tác.'))return;
-localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(SUBMITTED_KEY);
-if(!isLocalMode()){try{await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'deleteAll',password:adminPassword}),headers:{'Content-Type':'text/plain'}});}catch(err){console.error(err);}}
-cachedResponses=[];renderAdmin();
-}
-
 function exportXLSX(){
 var responses=cachedResponses;if(!responses.length){alert('Chưa có phản hồi nào để export.');return;}
 var allKeys=Object.keys(QUESTIONS);var headerRow=allKeys.map(function(k){return QUESTIONS[k];});
@@ -553,7 +546,24 @@ link.download='QA_Survey_Results_'+new Date().toISOString().slice(0,10)+'.csv';l
 
 document.getElementById('adminPanel').addEventListener('click',function(e){if(e.target===this)toggleAdmin();});
 document.getElementById('responseDetail').addEventListener('click',function(e){if(e.target===this)closeDetail();});
+// One-time recovery: responses submitted while the page ran in local mode live only in the
+// submitter's browser. Once API_URL is set, push them to the server on their next visit.
+var SYNCED_KEY='qa_survey_local_synced';
+async function syncLocalResponsesToServer(){
+if(isLocalMode()||localStorage.getItem(SYNCED_KEY))return;
+var local=getLocalResponses();
+if(!local.length)return;
+try{
+for(var i=0;i<local.length;i++){
+var res=await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'submit',data:local[i]}),headers:{'Content-Type':'text/plain'}});
+var json=await res.json();
+if(json.status!=='ok')return;
+}
+localStorage.setItem(SYNCED_KEY,new Date().toISOString());
+}catch(err){console.error('Sync local responses failed',err);}
+}
 checkAlreadySubmitted();
+syncLocalResponsesToServer();
 </script>
 </body>
 </html>
