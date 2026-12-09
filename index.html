@@ -123,14 +123,20 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 <div class="error-msg">Vui lòng nhập họ và tên (tối thiểu 2 ký tự)</div>
 </div>
 
+<div class="question-card" data-required="true" data-type="text" data-email="true" id="qEmail">
+<div class="question-label"><span class="q-number">2.</span> Email<span class="required">*</span></div>
+<input type="email" class="text-input" placeholder="Nhập email của anh/chị (vd: ten@blitzgrp.com)" data-field="email" autocomplete="email">
+<div class="error-msg">Vui lòng nhập email hợp lệ</div>
+</div>
+
 <div class="question-card" data-required="true" data-type="text" data-minlen="2" id="q2">
-<div class="question-label"><span class="q-number">2.</span> Anh/Chị thuộc bộ phận nào?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">3.</span> Anh/Chị thuộc bộ phận nào?<span class="required">*</span></div>
 <input type="text" class="text-input" placeholder="Nhập tên bộ phận (tối thiểu 2 ký tự)" data-field="department">
 <div class="error-msg">Vui lòng nhập bộ phận (tối thiểu 2 ký tự)</div>
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" id="q3">
-<div class="question-label"><span class="q-number">3.</span> Mức độ thường xuyên anh/chị làm việc với Team QA?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">4.</span> Mức độ thường xuyên anh/chị làm việc với Team QA?<span class="required">*</span></div>
 <div class="radio-group" data-field="frequency">
 <label class="radio-option"><input type="radio" name="frequency" value="Rất thường xuyên"><span class="radio-dot"></span><span class="radio-text">Rất thường xuyên</span></label>
 <label class="radio-option"><input type="radio" name="frequency" value="Thường xuyên"><span class="radio-dot"></span><span class="radio-text">Thường xuyên</span></label>
@@ -141,7 +147,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q4">
-<div class="question-label"><span class="q-number">4.</span> Nhìn chung, anh/chị hài lòng ở mức nào khi làm việc với Team QA?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">5.</span> Nhìn chung, anh/chị hài lòng ở mức nào khi làm việc với Team QA?<span class="required">*</span></div>
 <div class="radio-group" data-field="satisfaction">
 <label class="radio-option"><input type="radio" name="satisfaction" value="Rất hài lòng"><span class="radio-dot"></span><span class="radio-text">Rất hài lòng</span></label>
 <label class="radio-option"><input type="radio" name="satisfaction" value="Hài lòng"><span class="radio-dot"></span><span class="radio-text">Hài lòng</span></label>
@@ -154,7 +160,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q5">
-<div class="question-label"><span class="q-number">5.</span> Team QA đảm bảo chất lượng sản phẩm trước khi bàn giao/release ở mức nào?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">6.</span> Team QA đảm bảo chất lượng sản phẩm trước khi bàn giao/release ở mức nào?<span class="required">*</span></div>
 <div class="radio-group" data-field="quality">
 <label class="radio-option"><input type="radio" name="quality" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="quality" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -167,7 +173,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q6">
-<div class="question-label"><span class="q-number">6.</span> Các bug report do QA tạo có mô tả rõ ràng, đầy đủ thông tin và dễ tái hiện không?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">7.</span> Các bug report do QA tạo có mô tả rõ ràng, đầy đủ thông tin và dễ tái hiện không?<span class="required">*</span></div>
 <div class="radio-group" data-field="bug_report">
 <label class="radio-option"><input type="radio" name="bug_report" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="bug_report" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -180,7 +186,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q7">
-<div class="question-label"><span class="q-number">7.</span> Quy trình bàn giao giữa Dev và QA (deploy test, test scope, test data...) rõ ràng và suôn sẻ ở mức nào?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">8.</span> Quy trình bàn giao giữa Dev và QA (deploy test, test scope, test data...) rõ ràng và suôn sẻ ở mức nào?<span class="required">*</span></div>
 <div class="radio-group" data-field="handover">
 <label class="radio-option"><input type="radio" name="handover" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="handover" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -193,7 +199,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q8">
-<div class="question-label"><span class="q-number">8.</span> Team QA hoàn thành công việc đúng timeline/cam kết ở mức nào?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">9.</span> Team QA hoàn thành công việc đúng timeline/cam kết ở mức nào?<span class="required">*</span></div>
 <div class="radio-group" data-field="timeline">
 <label class="radio-option"><input type="radio" name="timeline" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="timeline" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -206,7 +212,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q9">
-<div class="question-label"><span class="q-number">9.</span> Theo đánh giá của anh/chị, QA có cover đủ các scenario quan trọng (happy path, edge case, negative case) không?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">10.</span> Theo đánh giá của anh/chị, QA có cover đủ các scenario quan trọng (happy path, edge case, negative case) không?<span class="required">*</span></div>
 <div class="radio-group" data-field="coverage">
 <label class="radio-option"><input type="radio" name="coverage" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="coverage" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -219,7 +225,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q10">
-<div class="question-label"><span class="q-number">10.</span> Tốc độ phản hồi của QA khi có issue/question cần hỗ trợ như thế nào?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">11.</span> Tốc độ phản hồi của QA khi có issue/question cần hỗ trợ như thế nào?<span class="required">*</span></div>
 <div class="radio-group" data-field="response_speed">
 <label class="radio-option"><input type="radio" name="response_speed" value="Rất nhanh"><span class="radio-dot"></span><span class="radio-text">Rất nhanh</span></label>
 <label class="radio-option"><input type="radio" name="response_speed" value="Nhanh"><span class="radio-dot"></span><span class="radio-text">Nhanh</span></label>
@@ -232,7 +238,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q11">
-<div class="question-label"><span class="q-number">11.</span> QA có chủ động trao đổi requirement, làm rõ issue và cảnh báo risk không?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">12.</span> QA có chủ động trao đổi requirement, làm rõ issue và cảnh báo risk không?<span class="required">*</span></div>
 <div class="radio-group" data-field="proactive">
 <label class="radio-option"><input type="radio" name="proactive" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="proactive" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -245,7 +251,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="true" data-type="radio" data-has-reason="true" id="q12">
-<div class="question-label"><span class="q-number">12.</span> Team QA quản lý và phản hồi tickets như thế nào?<span class="required">*</span></div>
+<div class="question-label"><span class="q-number">13.</span> Team QA quản lý và phản hồi tickets như thế nào?<span class="required">*</span></div>
 <div class="radio-group" data-field="ticket_management">
 <label class="radio-option"><input type="radio" name="ticket_management" value="Rất tốt"><span class="radio-dot"></span><span class="radio-text">Rất tốt</span></label>
 <label class="radio-option"><input type="radio" name="ticket_management" value="Tốt"><span class="radio-dot"></span><span class="radio-text">Tốt</span></label>
@@ -258,7 +264,7 @@ body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:linear-g
 </div>
 
 <div class="question-card" data-required="false" data-type="textarea" id="q13">
-<div class="question-label"><span class="q-number">13.</span> Anh/chị có góp ý gì để Team QA cải thiện trong thời gian tới?<span class="required" id="q13Required" style="display:none">*</span></div>
+<div class="question-label"><span class="q-number">14.</span> Anh/chị có góp ý gì để Team QA cải thiện trong thời gian tới?<span class="required" id="q13Required" style="display:none">*</span></div>
 <textarea class="textarea-field" placeholder="Nhập câu trả lời của bạn" data-field="suggestion"></textarea>
 <div class="error-msg">Vui lòng nhập góp ý cải thiện</div>
 </div>
@@ -309,7 +315,7 @@ var STORAGE_KEY='qa_survey_responses';
 var SUBMITTED_KEY='qa_survey_submitted';
 var adminPassword='';
 var cachedResponses=[];
-var QUESTIONS={name:'1. Họ và tên',department:'2. Bộ phận',frequency:'3. Mức độ thường xuyên làm việc với QA',satisfaction:'4. Hài lòng tổng thể',satisfaction_reason:'4. Lý do (Hài lòng)',quality:'5. Chất lượng sản phẩm trước bàn giao/release',quality_reason:'5. Lý do (Chất lượng)',bug_report:'6. Bug report rõ ràng, đủ thông tin',bug_report_reason:'6. Lý do (Bug report)',handover:'7. Quy trình bàn giao Dev-QA',handover_reason:'7. Lý do (Bàn giao)',timeline:'8. Hoàn thành đúng timeline',timeline_reason:'8. Lý do (Timeline)',coverage:'9. Cover đủ scenario',coverage_reason:'9. Lý do (Coverage)',response_speed:'10. Tốc độ phản hồi',response_speed_reason:'10. Lý do (Phản hồi)',proactive:'11. Chủ động trao đổi requirement',proactive_reason:'11. Lý do (Chủ động)',ticket_management:'12. Quản lý và phản hồi tickets',ticket_management_reason:'12. Lý do (Tickets)',suggestion:'13. Góp ý cải thiện',best_thing:'(Đã bỏ) QA làm tốt nhất điều gì',submitted_at:'Thời gian gửi'};
+var QUESTIONS={name:'1. Họ và tên',email:'2. Email',department:'3. Bộ phận',frequency:'4. Mức độ thường xuyên làm việc với QA',satisfaction:'5. Hài lòng tổng thể',satisfaction_reason:'5. Lý do (Hài lòng)',quality:'6. Chất lượng sản phẩm trước bàn giao/release',quality_reason:'6. Lý do (Chất lượng)',bug_report:'7. Bug report rõ ràng, đủ thông tin',bug_report_reason:'7. Lý do (Bug report)',handover:'8. Quy trình bàn giao Dev-QA',handover_reason:'8. Lý do (Bàn giao)',timeline:'9. Hoàn thành đúng timeline',timeline_reason:'9. Lý do (Timeline)',coverage:'10. Cover đủ scenario',coverage_reason:'10. Lý do (Coverage)',response_speed:'11. Tốc độ phản hồi',response_speed_reason:'11. Lý do (Phản hồi)',proactive:'12. Chủ động trao đổi requirement',proactive_reason:'12. Lý do (Chủ động)',ticket_management:'13. Quản lý và phản hồi tickets',ticket_management_reason:'13. Lý do (Tickets)',suggestion:'14. Góp ý cải thiện',best_thing:'(Đã bỏ) QA làm tốt nhất điều gì',submitted_at:'Thời gian gửi'};
 var NEGATIVE_VALUES=['Kém','Rất kém','Chậm','Rất chậm','Không hài lòng','Rất không hài lòng'];
 var POSITIVE_VALUES=['Rất tốt','Rất nhanh','Rất hài lòng','Rất thường xuyên'];
 var LOW_SATISFACTION=['Bình thường','Không hài lòng','Rất không hài lòng'];
@@ -320,13 +326,13 @@ function getLocalResponses(){return JSON.parse(localStorage.getItem(STORAGE_KEY)
 async function saveResponse(data){
 if(isLocalMode()){
 var local=getLocalResponses();
-var idx=local.findIndex(function(r){return r.name===data.name&&r.department===data.department;});
+var idx=local.findIndex(function(r){return data.email?normalizeEmail(r.email)===data.email:(r.name===data.name&&r.department===data.department);});
 if(idx>=0)local[idx]=data;else local.push(data);
 localStorage.setItem(STORAGE_KEY,JSON.stringify(local));
 }else{
 try{await fetch(API_URL,{method:'POST',body:JSON.stringify({action:'submit',data:data}),headers:{'Content-Type':'text/plain'}});}catch(err){console.error(err);}
 }
-localStorage.setItem(SUBMITTED_KEY,JSON.stringify({name:data.name,department:data.department}));
+localStorage.setItem(SUBMITTED_KEY,JSON.stringify({name:data.name,email:data.email,department:data.department}));
 }
 
 async function fetchResponsesFromServer(password){
@@ -398,7 +404,7 @@ async function submitForm(){
 var firstError=null;var valid=true;
 document.querySelectorAll('.question-card[data-required="true"]').forEach(function(card){
 var type=card.dataset.type;var minLen=parseInt(card.dataset.minlen)||0;var hasValue=false;
-if(type==='text'){var val=card.querySelector('.text-input').value.trim();hasValue=val.length>=Math.max(minLen,1);}
+if(type==='text'){var val=card.querySelector('.text-input').value.trim();hasValue=val.length>=Math.max(minLen,1);if(card.dataset.email)hasValue=isValidEmail(val);}
 else if(type==='radio'){hasValue=card.querySelector('input[type="radio"]:checked')!==null;}
 else if(type==='textarea'){var val2=card.querySelector('.textarea-field').value.trim();hasValue=val2.length>=Math.max(minLen,1);}
 if(!hasValue){card.classList.add('error');valid=false;if(!firstError)firstError=card;}else{card.classList.remove('error');}
@@ -412,6 +418,7 @@ if(!valid){firstError.scrollIntoView({behavior:'smooth',block:'center'});return;
 var btn=document.getElementById('btnSubmit');btn.disabled=true;btn.textContent='Đang gửi...';
 var data={};
 data.name=document.querySelector('#q1 .text-input').value.trim();
+data.email=normalizeEmail(document.querySelector('#qEmail .text-input').value);
 data.department=document.querySelector('#q2 .text-input').value.trim();
 data.frequency=getRadioValue('frequency');
 var radioQs=[{id:'q4',field:'satisfaction'},{id:'q5',field:'quality'},{id:'q6',field:'bug_report'},{id:'q7',field:'handover'},{id:'q8',field:'timeline'},{id:'q9',field:'coverage'},{id:'q10',field:'response_speed'},{id:'q11',field:'proactive'},{id:'q12',field:'ticket_management'}];
@@ -430,6 +437,8 @@ document.getElementById('successScreen').classList.add('show');
 window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function normalizeEmail(v){return (v||'').trim().toLowerCase();}
+function isValidEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizeEmail(v));}
 function getRadioValue(name){var c=document.querySelector('input[name="'+name+'"]:checked');return c?c.value:'';}
 
 function clearFormSilent(){
@@ -474,7 +483,7 @@ document.getElementById('adminStats').innerHTML='<div class="stat-card"><div cla
 
 function renderTable(responses){
 if(!responses.length){document.getElementById('tableContainer').innerHTML='<div class="no-data">Chưa có phản hồi nào</div>';return;}
-var mainFields=['name','department','frequency','satisfaction','quality','bug_report','handover','timeline','coverage','response_speed','proactive','ticket_management','suggestion','submitted_at'];
+var mainFields=['name','email','department','frequency','satisfaction','quality','bug_report','handover','timeline','coverage','response_speed','proactive','ticket_management','suggestion','submitted_at'];
 var html='<table class="responses-table"><thead><tr><th>#</th>';
 mainFields.forEach(function(f){html+='<th>'+(QUESTIONS[f]||f)+'</th>';});
 html+='<th>Chi tiết</th></tr></thead><tbody>';
